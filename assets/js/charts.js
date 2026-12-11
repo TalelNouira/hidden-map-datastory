@@ -1,16 +1,56 @@
 /* Mount the story charts.
  * Each <figure class="chart" data-chart="NAME"> has a JSON spec in
- * <script type="application/json" id="spec-NAME">: {data, layout, views}.
- * Buttons, menus and the shuffle button each apply one "view" (a Plotly update).
+ * <script type="application/json" id="spec-NAME">: {data, layout, views, compact}.
+ * Buttons, menus and the shuffle button each apply one "view" (a Plotly update,
+ * plus an optional new headline above the plot).
+ * On narrow screens, "compact" overrides are merged into the spec before drawing.
  * Charts are drawn when they scroll into view, so the page loads fast.
  */
 (function () {
   "use strict";
 
   var CONFIG = { responsive: true, displayModeBar: false, scrollZoom: false, doubleClick: false };
+  var NARROW = 560;
 
-  function applyView(plot, view) {
+  // Set a dotted path such as "xaxis.tickvals" or "annotations[3].text" on an object.
+  function setPath(target, path, value) {
+    var parts = path.replace(/\[(\d+)\]/g, ".$1").split(".");
+    var node = target;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (node[parts[i]] === undefined || node[parts[i]] === null) {
+        node[parts[i]] = /^\d+$/.test(parts[i + 1]) ? [] : {};
+      }
+      node = node[parts[i]];
+    }
+    node[parts[parts.length - 1]] = value;
+  }
+
+  function applyCompact(spec, plot) {
+    var compact = spec.compact;
+    if (!compact || plot.clientWidth >= NARROW) { return; }
+    if (compact.height) {
+      spec.layout.height = compact.height;
+      plot.style.height = compact.height + "px";
+    }
+    Object.keys(compact.layout || {}).forEach(function (path) {
+      setPath(spec.layout, path, compact.layout[path]);
+    });
+    Object.keys(compact.traces || {}).forEach(function (key) {
+      var targets = key === "all" ? spec.data : [spec.data[Number(key)]];
+      targets.forEach(function (trace) {
+        Object.keys(compact.traces[key]).forEach(function (path) {
+          setPath(trace, path, compact.traces[key][path]);
+        });
+      });
+    });
+  }
+
+  function applyView(figure, plot, view) {
     if (!view) { return Promise.resolve(); }
+    if (typeof view.headline === "string") {
+      var headline = figure.querySelector(".chart-headline");
+      if (headline) { headline.innerHTML = view.headline; }
+    }
     if (view.method === "animate") {
       var frame = { data: view.data || [], traces: view.traces };
       return Plotly.animate(plot, frame, {
@@ -41,7 +81,7 @@
               b.classList.toggle("is-active", b === button);
               b.setAttribute("aria-pressed", b === button ? "true" : "false");
             });
-            applyView(plot, spec.views[Number(button.getAttribute("data-view"))]);
+            applyView(figure, plot, spec.views[Number(button.getAttribute("data-view"))]);
           });
         });
       }
@@ -51,7 +91,7 @@
         select.addEventListener("change", function () {
           if (select.value === "") { return; }
           selects.forEach(function (other) { if (other !== select) { other.value = ""; } });
-          applyView(plot, spec.views[Number(select.value)]);
+          applyView(figure, plot, spec.views[Number(select.value)]);
         });
       }
 
@@ -65,7 +105,7 @@
             next = pool[Math.floor(Math.random() * pool.length)];
           }
           current = next;
-          applyView(plot, spec.views[next]);
+          applyView(figure, plot, spec.views[next]);
         });
       }
     });
@@ -79,6 +119,7 @@
     var plot = figure.querySelector(".chart-plot");
     if (!specElement || !plot || typeof Plotly === "undefined") { return; }
     var spec = JSON.parse(specElement.textContent);
+    applyCompact(spec, plot);
     Plotly.newPlot(plot, spec.data, spec.layout, CONFIG).then(function () {
       wire(figure, plot, spec);
     });

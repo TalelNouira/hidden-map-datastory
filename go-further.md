@@ -100,7 +100,7 @@ We never chose the number of groups by looking at the industries. Instead, we ch
 ## Did the map change during the crisis?
 {: #change data-toc="Did the map change?"}
 
-<figure class="single wide">
+<figure class="single">
   <img src="{{ '/assets/img/figures/rq2b_split_half.png' | relative_url }}" alt="Agreement between maps of the same phase and of different phases" loading="lazy">
   <figcaption><strong>A real but modest change.</strong> Two crisis maps agree at 0.135, two calm maps at 0.117, and a calm map with a crisis map at 0.094 (120-day samples, 200 draws). The gap, +0.031, is positive in 99% of the draws. A stricter permutation test points the same way but is not significant (p = 0.15).</figcaption>
 </figure>
@@ -115,7 +115,7 @@ We never chose the number of groups by looking at the industries. Instead, we ch
   <figcaption><strong>More industry-like in the crisis.</strong> The map of each chapter, scored against the 12 industries. The crisis map has the highest agreement (0.049 against 0.031 in the calm year; 0.036 against 0.020 at equal sample length): sector-wide shocks make stocks of the same industry fall together.</figcaption>
 </figure>
 
-<figure class="single wide">
+<figure class="single">
   <img src="{{ '/assets/img/figures/rq2b_full_phase_ari.png' | relative_url }}" alt="Agreement between the full maps of the four phases" loading="lazy">
   <figcaption><strong>All four maps compared.</strong> Agreement between the maps of the four chapters. These full-length maps have different lengths (127 to 377 days), so this picture is descriptive; the equal-length comparison above is the test.</figcaption>
 </figure>
