@@ -1,9 +1,57 @@
-# ADA Template Website
-## Usage
-1. Fork (copy) this repository by clicking the "Fork" button on the top right corner.
-2. Go to "Settings" -> "Pages" in your forked repository. Under "Branch" change "None" to "master" and click "Save".
-3. Edit the `_config.yml` file in your forked repository to change the site title (after `title:`) and description (after `description:`).
-4. Build your own page by editing this `README.md` (home page) and creating new `.md` files (other pages), formatting is done with standard [GitHub Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax), we provide an example file `example.md` in the repository.
-**Important**: Please include ```--- layout: default ---``` (the first three line in `example.md`) at the beginning of your every newly created `.md` file.
-5. Add your new `.md` files to the site by editing the `_config.yml` file in your forked repository. Under `navigation:` add a new pair of `- title:` and `url:`, and fill their value with your page name and `.md` file name. Remember to remove the `- title:` and `url:` pair for the example page.
-6. Go back to "Settings" -> "Pages" to find your website link.
+---
+layout: default
+---
+
+<!--
+  HOME PAGE = THE DATA STORY.
+  Write in Markdown. Every section below is a placeholder to replace.
+
+  Static figure (PNG/SVG exported from results.ipynb):
+    put the file in assets/img/figures/ and write
+    ![Alt text]({{ '/assets/img/figures/my_figure.png' | relative_url }})
+
+  Interactive Plotly figure:
+    in Python:  fig.write_html("assets/plots/my_plot.html", include_plotlyjs="cdn", full_html=True)
+    here:       <iframe src="{{ '/assets/plots/my_plot.html' | relative_url }}" width="100%" height="500" frameborder="0"></iframe>
+-->
+
+## Do stocks of the same industry move together?
+
+*TODO: hook. One or two paragraphs saying why the "map" of the market matters to an investor in 2008.*
+
+## The data
+
+*TODO: 2,510 US stocks, daily returns from July 2006 to December 2009, SPY as the market. Explain the survivorship bias in one sentence.*
+
+The story follows four phases:
+
+| Phase | Dates |
+| --- | --- |
+| Reference (calm) | July 2006 – June 2007 |
+| Early stress | July – December 2007 |
+| Crisis | January 2008 – June 2009 |
+| After the crisis | July – December 2009 |
+
+## Drawing the map in calm times (RQ1)
+
+*TODO: residual clustering (Ward), match with Fama–French industries, comparison with raw correlations.*
+
+## When the storm hits (RQ2a: co-movement)
+
+*TODO: correlations, with and without the market component, across the four phases.*
+
+## Does the map reorganise? (RQ2b: structure)
+
+*TODO: cluster stability across phases compared with sampling variability.*
+
+## Did the map help diversify? (RQ2c: diversification)
+
+*TODO: portfolios spread across pre-crisis clusters against random portfolios: volatility and drawdown.*
+
+## What we take away
+
+*TODO: conclusion and limits.*
+
+---
+
+*Alex Dorsaz, Talel Nouira, Youssef Masmoudi, Meriem Hammami, Mohamed Jribi. EPFL CS-401 Applied Data Analysis, 2026.*

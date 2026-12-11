@@ -1,9 +1,11 @@
 theme: jekyll-theme-minimal
-title: ADA Template Website
-description: A template website for ADA
-show_downloads: True
+title: The Hidden Map of the Stock Market
+description: How 2,510 US stocks moved together before, during and after the 2008 financial crisis. ADA 2026 · Group 87 · LesAdaptables
+show_downloads: False
 navigation:
-  - title: Home
+  - title: The story
     url: /
-  - title: Example
-    url: example
+  - title: Methods
+    url: methods
+  - title: Project repository
+    url: https://github.com/epfl-ada/ada2026-ada-2026-project-group-87
