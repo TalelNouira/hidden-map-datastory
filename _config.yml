@@ -1,11 +1,13 @@
 theme: jekyll-theme-minimal
 title: The Hidden Map of the Stock Market
-description: How 2,510 US stocks moved together before, during and after the 2008 financial crisis. ADA 2026 · Group 87 · LesAdaptables
+description: How 2,510 US stocks moved together before, during and after the 2008 financial crisis. EPFL ADA 2026 · Les Adaptables
 show_downloads: False
 navigation:
-  - title: The story
+  - title: Our Story
     url: /
-  - title: Methods
+  - title: Go Further
+    url: go-further
+  - title: Methods & Data
     url: methods
   - title: Project repository
     url: https://github.com/epfl-ada/ada2026-ada-2026-project-group-87
