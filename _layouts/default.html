@@ -1,61 +1,69 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <link rel="icon" type="image/png"  href="assets/img/favicon.png">
-    <title>{{ site.title | default: site.github.repository_name }} by {{ site.github.owner_name }}</title>
-
-    <link rel="stylesheet" href="{{ '/assets/css/styles.css?v=' | append: site.github.build_revision | relative_url }}">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{{ page.lede | default: site.description | strip_html }}">
+    <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% if page.charts %}
+    <script src="https://cdn.plot.ly/plotly-3.7.0.min.js" charset="utf-8" defer></script>
+    <script src="{{ '/assets/js/charts.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+    {% endif %}
+    <script src="{{ '/assets/js/story.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </head>
-  <body>
-    <div class="wrapper">
-      <header>
-        <h1>{{ site.title | default: site.github.repository_name }}</h1>
-        <p>{{ site.description | default: site.github.project_tagline }}</p>
-
-        <table>
+  <body class="{% if page.hero %}has-hero{% endif %}">
+    <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+    <header class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__brand" href="{{ '/' | relative_url }}"><span class="site-nav__dot" aria-hidden="true"></span>{{ site.title }}</a>
+        <nav class="site-nav__links" aria-label="Main">
+          {% assign here = page.url | relative_url %}
           {% for nav in site.navigation %}
             {% if nav.url contains "://" %}
-              <tr><th><a href="{{ nav.url }}">{{ nav.title }}</a></th></tr>
+              <a href="{{ nav.url }}" rel="noopener">{{ nav.title }}</a>
             {% else %}
-              <tr><th><a href="{{ nav.url | relative_url }}">{{ nav.title }}</a></th></tr>
+              {% assign target = nav.url | relative_url %}
+              {% assign target_html = target | append: '.html' %}
+              <a href="{{ target }}"{% if target == here or target_html == here %} aria-current="page"{% endif %}>{{ nav.title }}</a>
             {% endif %}
           {% endfor %}
-        </table>
+        </nav>
+      </div>
+    </header>
 
-        {% if site.show_downloads %}
-          <ul>
-            <li><a href="{{ site.github.zip_url }}">Download <strong>ZIP File</strong></a></li>
-            <li><a href="{{ site.github.tar_url }}">Download <strong>TAR Ball</strong></a></li>
-            <li><a href="{{ site.github.repository_url }}">View On <strong>GitHub</strong></a></li>
-          </ul>
-        {% endif %}
+    {% if page.hero %}
+    <section class="hero" style="--hero-image: url('{{ '/assets/img/hero-map.png' | relative_url }}')">
+      <div class="hero__inner">
+        <p class="hero__kicker">{{ page.kicker }}</p>
+        <h1 class="hero__title">{{ site.title }}</h1>
+        <p class="hero__lede">{{ page.lede }}</p>
+        <p class="hero__meta">{{ site.authors }} · EPFL Applied Data Analysis 2026</p>
+      </div>
+    </section>
+    {% endif %}
+
+    <main class="page" id="content">
+      {% unless page.hero %}
+      <header class="page-header">
+        <p class="page-header__kicker">{{ page.kicker }}</p>
+        <h1>{{ page.title }}</h1>
+        {% if page.lede %}<p class="page-header__lede">{{ page.lede }}</p>{% endif %}
       </header>
-      <section>
+      {% endunless %}
 
       {{ content }}
+    </main>
 
-      </section>
-      <footer>
-        {% if site.github.is_project_page %}
-        <p>This project is maintained by <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a></p>
-        {% endif %}
-      </footer>
-    </div>
-    <script src="{{ '/assets/js/scale.fix.js' | relative_url }}"></script>
-
-
-  {% if site.google_analytics %}
-    <script>
-        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-        })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-        ga('create', '{{ site.google_analytics }}', 'auto');
-        ga('send', 'pageview');
-    </script>
-  {% endif %}
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p><strong>{{ site.title }}</strong> · {{ site.team }} · {{ site.authors }}</p>
+        <p>Data: <a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Kaggle Stock Market Dataset</a>,
+          <a href="https://www.sec.gov/edgar">SEC filings</a> and the
+          <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Fama–French industry definitions</a>.
+          Code and full analysis: <a href="{{ site.project_repo }}">project repository</a>.</p>
+      </div>
+    </footer>
   </body>
 </html>

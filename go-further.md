@@ -1,0 +1,166 @@
+---
+layout: default
+title: Go further
+kicker: Behind the story
+lede: The checks, the choices and the figures behind every claim of the story, chapter by chapter. Each figure comes from our results notebook, where the code and the full numbers live.
+---
+
+The main story keeps things simple. This page is for readers who want to see how solid each claim is. Every figure links to the same analysis as the [results notebook](https://github.com/epfl-ada/ada2026-ada-2026-project-group-87/blob/main/results.ipynb), and the two annex notebooks contain every intermediate step.
+
+## Which stocks are in the story?
+{: #data data-toc="The data"}
+
+We started from 5,884 stock price files of the [Kaggle Stock Market Dataset](https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset). To compare **the same companies in every chapter**, we kept only the stocks with a price on every trading day from July 2006 to December 2010, and removed investment funds and a few broken price histories.
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/data_selection.png' | relative_url }}" alt="Bar chart of the stock selection steps, from 5,884 files to 2,510 stocks" loading="lazy">
+  <figcaption><strong>From 5,884 files to 2,510 stocks.</strong> Only 2,847 files cover the whole period. Removing 319 investment funds, 11 business development companies and 7 unusable price histories leaves 2,510 stocks. Companies that went bankrupt or were bought during the crisis are missing: this is the survivorship bias discussed at the end of the story.</figcaption>
+</figure>
+
+Industries come from each company's filings with the SEC in 2006–07, converted to the 12 and 48 industries of Fama and French. They are only used to **evaluate** the map, never to build it.
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/data_label_coverage.png' | relative_url }}" alt="Coverage of the industry labels" loading="lazy">
+  <figcaption><strong>Industry labels.</strong> 96.7% of the stocks have a dated industry label. A stricter subset, whose identity is confirmed by the prices reported in their annual reports, is used as a robustness check.</figcaption>
+</figure>
+
+## How big was the storm?
+{: #storm-size data-toc="The storm in numbers"}
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/context_volatility.png' | relative_url }}" alt="Distribution of stock volatility in each phase" loading="lazy">
+  <figcaption><strong>Every stock got wilder.</strong> The typical stock swung 30% a year in the calm year and 73% during the crisis, and was still at 43% in late 2009, even though prices were recovering.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/method_market_model.png' | relative_url }}" alt="How much of each stock the market explains, by phase" loading="lazy">
+  <figcaption><strong>The tide grows in a crisis.</strong> The market explains 14% of a typical stock's daily moves in the calm year and 34% during the crisis. Removing it takes out most of the average co-movement: the mean correlation falls from 0.13 to 0.03 in the calm year.</figcaption>
+</figure>
+
+## How was the map built?
+{: #building data-toc="Building the map"}
+
+The map is a hierarchical clustering. Each pair of stocks gets a distance computed from the correlation ρ of their tide-free returns, d = √(2(1 − ρ)) (Mantegna, 1999), and the algorithm merges the closest stocks and groups step by step. We use **Ward's method**, which merges the two groups whose union stays the most compact.
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/method_largest_cluster.png' | relative_url }}" alt="Share of stocks in the largest cluster for Ward and average linkage" loading="lazy">
+  <figcaption><strong>Why Ward?</strong> The popular "average" method puts 86% of the stocks in a single group and splits off a few tiny ones; even with 60 groups, its biggest group keeps at least half of the stocks. Ward gives balanced groups, and puts six well-known sectors (banks, oil, chips, utilities, gold, homebuilders) in six different groups.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq1_correlation_blocks.png' | relative_url }}" alt="Residual correlation matrix ordered by the clustering tree" loading="lazy">
+  <figcaption><strong>The map seen from above.</strong> The tide-free correlations of the 2,510 stocks, ordered along the tree. The small groups are the dark squares on the diagonal; most of the area of the big groups is close to zero.</figcaption>
+</figure>
+
+### Why 12 groups?
+
+We never chose the number of groups by looking at the industries. Instead, we checked how well the groups are separated and how stable they are when we redraw the map from reshuffled days.
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq1_choice_of_k.png' | relative_url }}" alt="Balance, separation and stability for 2 to 48 groups" loading="lazy">
+  <figcaption><strong>No perfect number.</strong> Separation is weak at every number of groups, and stability falls as the number grows (an agreement of 0.77 with 2 groups, 0.19 with 12, 0.10 with 48). We keep 12 as a readable reference, not as an optimum, and check 8, 16, 24 and 48.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq1_cluster_resolutions.png' | relative_url }}" alt="The same map cut into 8, 12, 24 and 48 groups" loading="lazy">
+  <figcaption><strong>The same map at four resolutions.</strong> More groups split the map more finely. Colours and numbers are not the same groups from one panel to the next.</figcaption>
+</figure>
+
+## How well does the map match industries?
+{: #match data-toc="Map vs industries"}
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq1_industry_scores.png' | relative_url }}" alt="Agreement scores between clusters and industries against shuffled labels" loading="lazy">
+  <figcaption><strong>Real but weak.</strong> Every score beats all 1,000 shuffles of the industry labels. Maps drawn with the tide (raw returns) have a slightly higher Adjusted Rand Index (0.054 against 0.031), tide-free maps a slightly higher normalised mutual information (0.180 against 0.165): removing the market brings no clear gain. Among the 1,096 stocks with a detectable common signal, the agreement triples.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq1_cluster_composition.png' | relative_url }}" alt="Industry composition of each of the 12 groups" loading="lazy">
+  <figcaption><strong>Inside each group.</strong> Real-estate trusts (98% one industry), utilities (98%) and oil (79%) are both pure and stable. Banks, chips and homebuilders are pure but their borders move. The three biggest groups mix every industry.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq1_robustness_k_linkage.png' | relative_url }}" alt="Agreement scores for different numbers of groups and linkage methods" loading="lazy">
+  <figcaption><strong>Robustness.</strong> With Ward, the agreement stays above chance for every number of groups and both industry lists. With average linkage, the giant group pushes it down to chance level for most numbers of groups.</figcaption>
+</figure>
+
+## Did the crisis glue stocks together?
+{: #glue data-toc="Tide or glue?"}
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2a_raw_vs_residual.png' | relative_url }}" alt="Mean correlation by phase with and without the market" loading="lazy">
+  <figcaption><strong>Tide, not glue.</strong> The same comparison as the story's storm chart, on separate scales. With the market, the mean correlation doubles in the crisis (+0.138, 95% range +0.089 to +0.182). Without it, the change (+0.010, from −0.002 to +0.022) cannot be told apart from zero.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2a_within_between.png' | relative_url }}" alt="Within-group and between-group correlations by phase" loading="lazy">
+  <figcaption><strong>The groups stay distinct.</strong> Keeping the 12 calm-year groups fixed: with the market (left), pairs from different groups are as correlated as pairs from the same group, so the groups are invisible. Without it (right), stocks of the same group stay more correlated than stocks of different groups throughout the crisis. The gap only narrows in late 2009.</figcaption>
+</figure>
+
+## Did the map change during the crisis?
+{: #change data-toc="Did the map change?"}
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2b_split_half.png' | relative_url }}" alt="Agreement between maps of the same phase and of different phases" loading="lazy">
+  <figcaption><strong>A real but modest change.</strong> Two crisis maps agree at 0.135, two calm maps at 0.117, and a calm map with a crisis map at 0.094 (120-day samples, 200 draws). The gap, +0.031, is positive in 99% of the draws. A stricter permutation test points the same way but is not significant (p = 0.15).</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2b_rolling.png' | relative_url }}" alt="Agreement of rolling 120-day maps with the first calm map" loading="lazy">
+  <figcaption><strong>No break at Lehman.</strong> A map drawn every 20 days on the previous 120 days stays, most of the time, within the noise band of two calm maps (blue band). During the crisis, consecutive maps agree more with each other (orange) than with the calm map (blue): the crisis has its own, fairly stable structure.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2b_industry_by_phase.png' | relative_url }}" alt="Agreement of each phase's map with industries" loading="lazy">
+  <figcaption><strong>More industry-like in the crisis.</strong> The map of each chapter, scored against the 12 industries. The crisis map has the highest agreement (0.049 against 0.031 in the calm year; 0.036 against 0.020 at equal sample length): sector-wide shocks make stocks of the same industry fall together.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2b_full_phase_ari.png' | relative_url }}" alt="Agreement between the full maps of the four phases" loading="lazy">
+  <figcaption><strong>All four maps compared.</strong> Agreement between the maps of the four chapters. These full-length maps have different lengths (127 to 377 days), so this picture is descriptive; the equal-length comparison above is the test.</figcaption>
+</figure>
+
+## Why did the map portfolios fail?
+{: #portfolios data-toc="Why the map failed"}
+
+The portfolio test follows strict rules: groups learned on calm-year data only, 12 stocks bought at the close of 29 June 2007 with equal weights, held without rebalancing, and evaluated separately in each later chapter. Each rule is repeated 1,000 times.
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2c_median_differences.png' | relative_url }}" alt="Median differences between cluster and random portfolios in each window" loading="lazy">
+  <figcaption><strong>Riskier in every chapter.</strong> The map portfolios are more volatile than random ones in all three test windows, and most of all during the crisis (+6.3 points). The gap stays between +6.1 and +6.8 points with four different random seeds.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2c_maximum_drawdown.png' | relative_url }}" alt="Distributions of maximum drawdown" loading="lazy">
+  <figcaption><strong>The same worst fall.</strong> The median worst fall during the crisis is 56.9% for map portfolios and 56.8% for random ones: no protection at the bottom.</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2c_diversification_ratio.png' | relative_url }}" alt="Distributions of the diversification ratio" loading="lazy">
+  <figcaption><strong>Less diversification.</strong> The diversification ratio measures how much risk is removed by combining the 12 stocks (higher is better). Random portfolios score higher in every chapter (1.80 against 1.51 in the crisis).</figcaption>
+</figure>
+
+<figure class="single wide">
+  <img src="{{ '/assets/img/figures/rq2c_cluster_exposure.png' | relative_url }}" alt="Capital per group and stock volatility per group" loading="lazy">
+  <figcaption><strong>The weighting effect.</strong> Left: one stock per group gives every group 1/12 of the money, while random picks put on average 65% in the two biggest mixed groups. Right: before the crisis, the small sector groups were not uniformly riskier; during it, several of them (homebuilders, real-estate trusts, metals and mining) became the most volatile of all.</figcaption>
+</figure>
+
+## What are the limits?
+{: #limits data-toc="Limits"}
+
+- **Survivors only.** All 2,510 companies traded until 2010. Firms that failed during the crisis are missing, so crisis correlations and losses are probably understated.
+- **One crisis, one history.** Our intervals and our 1,000 portfolios describe uncertainty within 2006–2009. They do not tell how the next crisis will behave.
+- **Only the market is removed.** Other shared forces, such as interest rates, company size or commodity prices, stay in the tide-free returns and shape the map.
+- **Noisy maps.** A few hundred days for 2,510 stocks give a blurry map; the short early-stress and aftermath chapters only allow weak comparisons.
+- **Idealised portfolios.** No trading costs, no taxes, trades at closing prices.
+
+## Glossary
+{: #glossary}
+
+- **Correlation**: how closely two stocks move together, from −1 (always opposite) through 0 (no link) to 1 (lockstep).
+- **The tide (market)**: SPY, a fund that tracks the S&P 500. Removing it means keeping only the part of each stock's daily move that the market does not explain (the residual of the market model).
+- **Volatility**: how wildly a price swings, as a yearly percentage. We call it "bumpiness" in the story.
+- **Maximum drawdown**: the worst fall from a previous high.
+- **Adjusted Rand Index (ARI)**: agreement between two ways of grouping the same stocks; 0 is chance, 1 is identical.
+- **Bootstrap**: redrawing the data many times (here, blocks of consecutive trading days) to see how much a result could vary.
+

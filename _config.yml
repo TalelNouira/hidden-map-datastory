@@ -1,11 +1,18 @@
 theme: jekyll-theme-minimal
 title: The Hidden Map of the Stock Market
-description: How 2,510 US stocks moved together before, during and after the 2008 financial crisis. ADA 2026 · Group 87 · LesAdaptables
+description: Stocks move in packs. We mapped 2,510 US stocks before the 2008 crash, followed the map through the storm, and asked whether it could have protected your savings.
+team: LesAdaptables
+authors: Alex Dorsaz, Talel Nouira, Youssef Masmoudi, Meriem Hammami, Mohamed Jribi
+project_repo: https://github.com/epfl-ada/ada2026-ada-2026-project-group-87
 show_downloads: False
 navigation:
   - title: The story
     url: /
-  - title: Methods
-    url: methods
-  - title: Project repository
-    url: https://github.com/epfl-ada/ada2026-ada-2026-project-group-87
+  - title: Go further
+    url: /go-further
+  - title: About
+    url: /about
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
