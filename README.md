@@ -59,7 +59,8 @@ With the tide, almost everything is linked: even a bank and a utility move toget
 
 <details class="method">
 <summary>How do we remove the tide?</summary>
-<p>For each stock and each chapter, we fit the simplest model in finance, the <em>market model</em>: a straight line linking the stock's daily return to the market's daily return. What the line cannot explain, the <em>residual</em>, is the part of the stock's move that has nothing to do with the market.</p>
+<p>For each stock and each chapter, we fit the simplest model in finance, the <em>market model</em>: a straight line linking the stock's daily return to the market's daily return. What the line cannot explain, the <em>residual</em> (ε), is the part of the stock's move not explained by the SPY market model.</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="r i t equals alpha i plus beta i times r SPY t plus epsilon i t"><msub><mi>r</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mi>i</mi></msub><msub><mi>r</mi><mrow><mtext>SPY</mtext><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></math></p>
 <p>In the calm year, the market explains only 14% of the daily ups and downs of a typical stock. During the crisis, it explains 34%.</p>
 </details>
 
@@ -76,7 +77,7 @@ Here is the result. Each dot is a stock, and stocks that moved alike sit close t
 
 <p class="caption">The hidden map of 2,510 US stocks, learned from July 2006 to June 2007. Pick one of our 12 groups, or an official industry, to light up its stocks, and hover over any dot to see the company. Squeezing thousands of distances onto a flat page bends some of them; the groups themselves are computed on the full data.</p>
 
-Three **islands** jump out: real-estate investment trusts (companies that own malls, offices and flats), oil and gas producers, and utilities. Each is made almost entirely of one industry (79% to 98% of its stocks). And each comes back almost unchanged, about 80% identical, when we redraw the map from reshuffled trading days.
+Three **islands** jump out: real-estate investment trusts (companies that own malls, offices and flats), oil and gas producers, and utilities. Each is made almost entirely of one industry (79% to 98% of its labelled stocks). And each comes back almost unchanged, about 80% identical, when we redraw the map from reshuffled trading days.
 
 Banks, chip makers and homebuilders form their own groups too, but their borders move from one redraw to the next.
 
@@ -136,12 +137,12 @@ Maybe the groups survived on average but their members got reshuffled. To find o
 
 The continent reshuffled, but it was already unstable in calm times.
 
-Overall, a crisis map differs from a calm map only slightly more than two calm maps drawn from different days. There is no sudden break at Lehman. If anything, the crisis map matches industries **better** than the calm one (0.049 against 0.031): when a shock hits a whole sector, banks, housing or commodities, its stocks fall as one.
+Overall, a crisis map differs from a calm map only slightly more than two calm maps drawn from different days. No sudden break is evident at Lehman. If anything, the crisis map matches industries **better** than the calm one (0.049 against 0.031): when a shock hits a whole sector, banks, housing or commodities, its stocks fall as one.
 
 <details class="method">
 <summary>How do we separate real change from noise?</summary>
 <p>A map drawn from a few hundred days of 2,510 stocks is noisy: two maps of the same calm year, drawn from different days, only partly agree. So we compare like with like. In the calm year and in the crisis, we drew pairs of maps from separate 120-day samples, 200 times.</p>
-<p>Two crisis maps agree slightly more (0.135) than two calm maps (0.117), and a calm map agrees with a crisis map a little less (0.094). The gap, +0.031, is positive in 99% of the draws: a real but modest change.</p>
+<p>Two crisis maps agree at 0.135, two calm maps at 0.117, and calm–crisis maps at 0.094. The descriptive gap, +0.031, is positive in 99% of the draws, but block-permutation p = 0.15 does not establish a general structural break.</p>
 </details>
 
 ## Would the map have saved your savings?
@@ -163,10 +164,10 @@ We replayed this bet 1,000 times with different stocks, and the answer is clear:
 
 Maya's map portfolios had the **bumpier** ride: 47.5% volatility a year, against 41.2% for random picks. The map portfolio was the calmer one in only 17% of the head-to-head pairs. And at the bottom, both lost the same: about 57% of their value.
 
-Why? Not because Maya picked riskier stocks: before the crisis, her stocks were actually calmer than Leo's. The problem is how they moved **together**.
+Why? Not because Maya picked riskier stocks: before the crisis, her stocks were actually calmer than Leo's. Possibly, it is how they moved **together**.
 
-- **In the crisis, the tide ruled.** Stocks from different groups were as correlated as stocks from the same group, so spreading across groups removed little risk.
-- **The map overweights small sector groups.** One stock per group gives banks, real-estate trusts, oil and homebuilders the same weight as the giant continent, whereas Leo's random picks put 65% of the money in the two biggest mixed groups. Those small groups were hit as a block, which is the most likely explanation: inside a map portfolio, the 12 stocks moved together far more, with a correlation of 0.40 against 0.26.
+- **In the crisis, the tide ruled.** Stocks from different groups were as correlated as stocks from the same group, potentially limiting protection from spreading across groups.
+- **The map overweights small sector groups.** One stock per group gives banks, real-estate trusts, oil and homebuilders the same weight as the giant continent, whereas Leo's random picks put 65% of the money in the two biggest mixed groups. Those small groups were hit as a block, which is one possible explanation: inside a map portfolio, the 12 stocks moved together far more, with a correlation of 0.40 against 0.26.
 
 <p class="pullquote">A map of the market is a description, not a shield.</p>
 

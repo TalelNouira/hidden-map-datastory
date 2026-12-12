@@ -71,12 +71,12 @@ We never chose the number of groups by looking at the industries. Instead, we ch
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq1_industry_scores.png' | relative_url }}" alt="Agreement scores between clusters and industries against shuffled labels" loading="lazy">
-  <figcaption><strong>Real but weak.</strong> Every score beats all 1,000 shuffles of the industry labels. Maps drawn with the tide (raw returns) have a slightly higher Adjusted Rand Index (0.054 against 0.031), tide-free maps a slightly higher normalised mutual information (0.180 against 0.165): removing the market brings no clear gain. Among the 1,096 stocks with a detectable common signal, the agreement triples.</figcaption>
+  <figcaption><strong>Real but weak.</strong> Every score beats all 1,000 shuffles of the industry labels. Maps drawn with the tide (raw returns) have a slightly higher Adjusted Rand Index (0.054 against 0.031), tide-free maps a slightly higher normalised mutual information (0.180 against 0.165): removing the market brings no clear gain. Of 1,111 signal-selected stocks, 1,096 enter FF12 scoring; their ARI triples.</figcaption>
 </figure>
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq1_cluster_composition.png' | relative_url }}" alt="Industry composition of each of the 12 groups" loading="lazy">
-  <figcaption><strong>Inside each group.</strong> Real-estate trusts (98% one industry), utilities (98%) and oil (79%) are both pure and stable. Banks, chips and homebuilders are pure but their borders move. The three biggest groups mix every industry.</figcaption>
+  <figcaption><strong>Inside each group.</strong> Among labelled stocks, real-estate trusts (98%), utilities (98%) and oil (79%) are both pure and stable. Banks, chips and homebuilders are pure but their borders move. The three biggest groups mix every industry.</figcaption>
 </figure>
 
 <figure class="single wide">
@@ -102,12 +102,12 @@ We never chose the number of groups by looking at the industries. Instead, we ch
 
 <figure class="single">
   <img src="{{ '/assets/img/figures/rq2b_split_half.png' | relative_url }}" alt="Agreement between maps of the same phase and of different phases" loading="lazy">
-  <figcaption><strong>A real but modest change.</strong> Two crisis maps agree at 0.135, two calm maps at 0.117, and a calm map with a crisis map at 0.094 (120-day samples, 200 draws). The gap, +0.031, is positive in 99% of the draws. A stricter permutation test points the same way but is not significant (p = 0.15).</figcaption>
+  <figcaption><strong>A possible modest change.</strong> Two crisis maps agree at 0.135, two calm maps at 0.117, and a calm map with a crisis map at 0.094 (120-day samples, 200 draws). The gap, +0.031, is positive in 99% of the draws. The block-permutation test does not establish a general structural break at K=12 (p = 0.15).</figcaption>
 </figure>
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq2b_rolling.png' | relative_url }}" alt="Agreement of rolling 120-day maps with the first calm map" loading="lazy">
-  <figcaption><strong>No break at Lehman.</strong> A map drawn every 20 days on the previous 120 days stays, most of the time, within the noise band of two calm maps (blue band). During the crisis, consecutive maps agree more with each other (orange) than with the calm map (blue): the crisis has its own, fairly stable structure.</figcaption>
+  <figcaption><strong>No clear break at Lehman.</strong> A map drawn every 20 days on the previous 120 days stays, most of the time, within the noise band of two calm maps (blue band). During the crisis, consecutive maps agree more with each other (orange) than with the calm map (blue), suggesting reorganization without establishing a general structural break.</figcaption>
 </figure>
 
 <figure class="single wide">
@@ -123,7 +123,14 @@ We never chose the number of groups by looking at the industries. Instead, we ch
 ## Why did the map portfolios fail?
 {: #portfolios data-toc="Why the map failed"}
 
-The portfolio test follows strict rules: groups learned on calm-year data only, 12 stocks bought at the close of 29 June 2007 with equal weights, held without rebalancing, and evaluated separately in each later chapter. Each rule is repeated 1,000 times.
+The portfolio test follows strict rules: groups learned on calm-year data only, 12 stocks selected on 29 June 2007, equal weights reset for each later chapter, then held without rebalancing within that chapter. Each rule is repeated 1,000 times.
+
+<details class="method">
+<summary>How are the risk measures computed?</summary>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Annualized portfolio volatility equals square root of 252 times sample standard deviation of daily portfolio returns"><msubsup><mi>σ</mi><mi>p</mi><mtext>ann</mtext></msubsup><mo>=</mo><msqrt><mn>252</mn></msqrt><mo>·</mo><mi mathvariant="normal">Std</mi><mo>(</mo><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>)</mo></math>, using daily buy-and-hold simple returns and sample standard deviation.</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Maximum drawdown equals maximum over t of one minus wealth at t divided by its running peak"><mi mathvariant="normal">MDD</mi><mo>=</mo><munder><mo>max</mo><mi>t</mi></munder><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>V</mi><mi>t</mi></msub><mrow><munder><mo>max</mo><mrow><mi>u</mi><mo>≤</mo><mi>t</mi></mrow></munder><msub><mi>V</mi><mi>u</mi></msub></mrow></mfrac><mo>)</mo></math>, where V is portfolio wealth, including initial capital.</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Initial-weight diversification ratio equals sum over i of initial weight i times stock volatility i divided by square root of w zero transpose Sigma w zero"><msub><mi mathvariant="normal">DR</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mrow><mi>i</mi><mo>,</mo><mn>0</mn></mrow></msub><msub><mi>σ</mi><mi>i</mi></msub></mrow><msqrt><msubsup><mi mathvariant="bold">w</mi><mn>0</mn><mo>⊤</mo></msubsup><mi>Σ</mi><msub><mi mathvariant="bold">w</mi><mn>0</mn></msub></msqrt></mfrac></math>, where w<sub>i,0</sub> are initial weights, σ<sub>i</sub> individual-stock volatilities, and Σ the evaluation-window sample covariance matrix of daily simple returns. Higher DR means greater diversification by this measure. It is an ex-post diagnostic; its denominator is not the realized buy-and-hold portfolio volatility.</p>
+</details>
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq2c_median_differences.png' | relative_url }}" alt="Median differences between cluster and random portfolios in each window" loading="lazy">
