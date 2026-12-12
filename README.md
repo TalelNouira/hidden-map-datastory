@@ -57,7 +57,7 @@ To see them, we remove the tide: for every stock, we take out the part of its da
 
 With the tide, almost everything is linked: even a bank and a utility move together (0.27 on average across sectors). Remove it, and the links across sectors vanish (−0.01), while three blocks stay: banks with banks, oil with oil, utilities with utilities (0.51 on average). Those are the boats that sail together.
 
-<details class="method">
+<details class="method" open>
 <summary>How do we remove the tide?</summary>
 <p>For each stock and each chapter, we fit the simplest model in finance, the <em>market model</em>: a straight line linking the stock's daily return to the market's daily return. What the line cannot explain, the <em>residual</em> (ε), is the part of the stock's move not explained by the SPY market model.</p>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="r i t equals alpha i plus beta i times r SPY t plus epsilon i t"><msub><mi>r</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mi>i</mi></msub><msub><mi>r</mi><mrow><mtext>SPY</mtext><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></math></p>
