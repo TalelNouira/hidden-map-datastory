@@ -263,6 +263,7 @@ figure.single { margin: 22px 0 30px; }
 }
 @media (max-width: 520px) {
   .site-nav__brand span + * { display: none; }
+  th, td { padding: 7px 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

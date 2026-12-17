@@ -155,7 +155,7 @@ The portfolio test follows strict rules: groups learned on calm-year data only, 
 
 One stock per group is the most natural way to diversify with the map, but not the only one. We tested two other rules, and a stricter random benchmark. Medians of 1,000 portfolios each, during the crisis (January 2008 to June 2009):
 
-| Rule | Volatility | Worst fall | Diversification ratio |
+| Rule | Volatility | Worst fall | Diversi&shy;fication ratio |
 |---|---|---|---|
 | One stock per group, equal weights (Maya) | 47.5% | 56.9% | 1.51 |
 | The same stocks, each weighted by the size of its group | 48.5% | 60.3% | 1.49 |
