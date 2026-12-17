@@ -230,9 +230,12 @@ figure.single { margin: 22px 0 30px; }
 .toc { display: none; }
 @media (min-width: 1320px) {
   .toc {
-    display: block; position: fixed; top: 120px; left: max(12px, calc(50% - 662px)); width: 190px;
-    font-size: 13px; line-height: 1.35; z-index: 5;
+    display: block; position: fixed; top: 120px; width: 180px; font-size: 13px; line-height: 1.35; z-index: 5;
+    /* 24px left of the wide charts: 1060px / 2 + 24px gap + 180px menu = 734px from the centre */
+    left: max(16px, calc(50% - 734px));
   }
+  /* Below 1500px the wide blocks give up width so they never run under the menu: 2 x (16 + 180 + 24) = 440px */
+  .page > .chart, .page > .wide, .page > .stat-row, .page > .gallery { width: min(1060px, calc(100% - 440px)); }
   .toc p { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
   .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
   .toc li { margin: 0; }
