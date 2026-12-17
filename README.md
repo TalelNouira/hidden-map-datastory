@@ -171,7 +171,7 @@ Why? Not because Maya picked wilder stocks: one by one, her stocks were calmer t
 - **The rule put Maya in the eye of the storm.** One stock per group means she always held a stock from the bank group, the real-estate group and the homebuilder group: the heart of the 2008 crash. In the crisis, no two groups were more tightly linked than banks and real-estate trusts. Leo's random picks, by contrast, put 65% of the money in the two biggest mixed groups. So inside a map portfolio, the 12 stocks had an average correlation of 0.40, against 0.26 for random picks.
 - **Your savings feel the tide.** The map lives beyond the tide, but your money does not. With the tide in, a stock was linked as strongly to other groups as to its own, so spreading across groups removed little risk.
 
-<p class="pullquote">A map of the market is a description, not a shield.</p>
+<p class="pullquote"><span class="pullquote__kicker">The lesson</span>A map of the market is a description, not a shield.</p>
 
 ## What we take away
 {: #takeaways data-toc="What we take away"}
