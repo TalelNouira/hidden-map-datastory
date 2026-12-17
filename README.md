@@ -36,7 +36,7 @@ Fifteen months later, Lehman Brothers collapses. By March 2009, money invested i
 
 {% include charts/timeline.html %}
 
-<p class="caption">What $100 invested in the S&amp;P 500 (through the SPY fund, dividends included) became between July 2006 and December 2009. Hover over the line to follow the crisis day by day. Each chapter of the story keeps the same colour in every chart.</p>
+<p class="caption">What $100 invested in the S&amp;P 500 (through the SPY fund, dividends included) became between July 2006 and December 2009. The percentage above each chapter is the return within that chapter only; the −55% marked at the bottom is the whole fall from the October 2007 peak. Hover over the line to follow the crisis day by day. Each chapter of the story keeps the same colour in every chart.</p>
 
 We follow the market through four chapters: a **calm year** before any sign of trouble, the **early stress** of late 2007, **the crisis** itself (January 2008 to June 2009), and **the aftermath** of late 2009.
 
@@ -115,7 +115,7 @@ So did the packs tighten, or did the tide simply get stronger?
 
 With the tide, co-movement doubles during the crisis. Without it, the dots barely move: **+0.01**, a change too small to tell apart from zero. The crisis did not glue the boats together. It turned the tide into a tsunami.
 
-And the packs? Inside our pre-crisis groups, stocks kept moving together more than with outsiders, just as before. The storm did not erase the map. It drowned it out.
+And the packs? **Beyond the tide**, stocks of the same pre-crisis group kept moving together more than with outsiders, just as before. The storm did not erase the map. It drowned it out.
 
 <details class="method">
 <summary>How sure are we?</summary>
@@ -156,7 +156,7 @@ Here is how their portfolios went through the crisis. Draw a few pairs yourself.
 
 <p class="caption">Two portfolios replayed day by day from January 2008 to June 2009, starting from $100 each. The pairs come from our 1,000 simulations. "Bumpiness" is the annual volatility; "worst fall" is the largest drop from a previous high.</p>
 
-We replayed this bet 1,000 times with different stocks, and the answer is clear: **no, the map would not have saved you.**
+We replayed this bet 1,000 times with different stocks, and the answer is clear: **no, spreading your money across the map would not have saved you.**
 
 {% include charts/risk.html %}
 
@@ -164,10 +164,12 @@ We replayed this bet 1,000 times with different stocks, and the answer is clear:
 
 Maya's map portfolios had the **bumpier** ride: 47.5% volatility a year, against 41.2% for random picks. The map portfolio was the calmer one in only 17% of the head-to-head pairs. And at the bottom, both lost the same: about 57% of their value.
 
-Why? Not because Maya picked riskier stocks: before the crisis, her stocks were actually calmer than Leo's. Possibly, it is how they moved **together**.
+Using the map differently does not save Maya either. Weighting each group by its size makes the ride even bumpier (48.5%). A map drawn with the tide left in does a little better (44.5%), but still worse than random picks (41.2%).
 
-- **In the crisis, the tide ruled.** Stocks from different groups were as correlated as stocks from the same group, potentially limiting protection from spreading across groups.
-- **The map overweights small sector groups.** One stock per group gives banks, real-estate trusts, oil and homebuilders the same weight as the giant continent, whereas Leo's random picks put 65% of the money in the two biggest mixed groups. Those small groups were hit as a block, which is one possible explanation: inside a map portfolio, the 12 stocks moved together far more, with a correlation of 0.40 against 0.26.
+Why? Not because Maya picked wilder stocks: one by one, her stocks were calmer than Leo's, before the crisis and even during it. All of her extra risk came from how they moved **together**.
+
+- **The rule put Maya in the eye of the storm.** One stock per group means she always held a stock from the bank group, the real-estate group and the homebuilder group: the heart of the 2008 crash. In the crisis, no two groups were more tightly linked than banks and real-estate trusts. Leo's random picks, by contrast, put 65% of the money in the two biggest mixed groups. So inside a map portfolio, the 12 stocks had an average correlation of 0.40, against 0.26 for random picks.
+- **Your savings feel the tide.** The map lives beyond the tide, but your money does not. With the tide in, a stock was linked as strongly to other groups as to its own, so spreading across groups removed little risk.
 
 <p class="pullquote">A map of the market is a description, not a shield.</p>
 
@@ -177,7 +179,7 @@ Why? Not because Maya picked riskier stocks: before the crisis, her stocks were 
 <ol class="takeaways">
   <li><strong>The hidden map is real, but faint.</strong> Beyond the market, stocks do form packs, and the clearest ones are real industries: real-estate trusts, oil and utilities. But three stocks out of four live in a blurry continent.</li>
   <li><strong>A crisis is a tide, not a glue.</strong> Co-movement doubled in 2008, almost entirely because the whole market fell at once. Beyond the market, the links barely changed, and the map bent without breaking.</li>
-  <li><strong>Knowing the map would not have protected you.</strong> Spreading your money across the pre-crisis groups gave a bumpier ride than picking at random, and the same losses at the bottom.</li>
+  <li><strong>Spreading your money across the map would not have protected you.</strong> One stock per group gave a bumpier ride than picking at random, and the same losses at the bottom. Weighting the groups by size, or drawing the map with the tide in, did not beat random picks either.</li>
 </ol>
 
 <div class="quiz-reveal" data-quiz-reveal data-answer="random">

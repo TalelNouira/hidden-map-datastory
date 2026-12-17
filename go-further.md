@@ -151,6 +151,22 @@ The portfolio test follows strict rules: groups learned on calm-year data only, 
   <figcaption><strong>The weighting effect.</strong> Left: one stock per group gives every group 1/12 of the money, while random picks put on average 65% in the two biggest mixed groups. Right: before the crisis, the small sector groups were not uniformly riskier; during it, several of them (homebuilders, real-estate trusts, metals and mining) became the most volatile of all.</figcaption>
 </figure>
 
+### Other ways to use the map
+
+One stock per group is the most natural way to diversify with the map, but not the only one. We tested two other rules, and a stricter random benchmark. Medians of 1,000 portfolios each, during the crisis (January 2008 to June 2009):
+
+| Rule | Volatility | Worst fall | Diversification ratio |
+|---|---|---|---|
+| One stock per group, equal weights (Maya) | 47.5% | 56.9% | 1.51 |
+| The same stocks, each weighted by the size of its group | 48.5% | 60.3% | 1.49 |
+| One stock per group of a map drawn with the tide in | 44.5% | 57.5% | 1.58 |
+| 12 random stocks (Leo) | 41.2% | 56.8% | 1.80 |
+| 12 random stocks matched to Maya's on pre-crisis volatility | 40.5% | 55.0% | 1.70 |
+
+None of the three ways of using the map beat random picks. Weighting by size concentrates the money: the stocks drawn from the two biggest groups carry 65% of it. The last line answers a fair objection: random stocks just as calm as Maya's before the crisis (matched by bands of pre-crisis volatility) still gave the calmer ride, so her stocks were not simply riskier to start with.
+
+One by one, Maya's stocks were even calmer than Leo's during the crisis (median volatility 77% against 81%). What differs is how they moved together: their average correlation was 0.40, against 0.26 for random picks. In the crisis, the most tightly linked pair of groups was the bank group with the real-estate group (0.63, up from 0.43), followed by the real-estate group with the homebuilders (0.58, up from 0.34). One stock per group always holds a stock from all three.
+
 ## What are the limits?
 {: #limits data-toc="Limits"}
 
@@ -159,6 +175,7 @@ The portfolio test follows strict rules: groups learned on calm-year data only, 
 - **Only the market is removed.** Other shared forces, such as interest rates, company size or commodity prices, stay in the tide-free returns and shape the map.
 - **Noisy maps.** A few hundred days for 2,510 stocks give a blurry map; the short early-stress and aftermath chapters only allow weak comparisons.
 - **Idealised portfolios.** No trading costs, no taxes, trades at closing prices.
+- **Three rules tested.** Our portfolio conclusion covers the three ways of using the map in the table above. Other rules, such as picking the calmest stock of each group, remain untested.
 
 ## Glossary
 {: #glossary}
