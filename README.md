@@ -67,7 +67,7 @@ With the tide, almost everything is linked: even a bank and a utility move toget
 ## Can we draw the hidden map?
 {: #map data-toc="Drawing the map"}
 
-We did this for **2,510 US stocks**. To follow the same companies in every chapter, we kept only those with a price on every trading day from July 2006 to December 2010, one year beyond the end of our story. For each of the 3.1 million pairs of stocks, we measured how closely their tide-free moves followed each other during the calm year.
+We removed the tide for **2,510 US stocks**. To follow the same companies in every chapter, we kept only those with a price on every trading day from July 2006 to December 2010, one year beyond the end of our story. For each of the 3.1 million pairs of stocks, we measured how closely their tide-free moves followed each other during the calm year.
 
 An algorithm then grouped the stocks that move alike: it builds a family tree of stocks, merging the closest ones first, and we cut that tree into **12 groups**.
 
@@ -77,7 +77,7 @@ Here is the result. Each dot is a stock, and stocks that moved alike sit close t
 
 <p class="caption">The hidden map of 2,510 US stocks, learned from July 2006 to June 2007. Pick one of our 12 groups, or an official industry, to light up its stocks, and hover over any dot to see the company. Squeezing thousands of distances onto a flat page bends some of them; the groups themselves are computed on the full data.</p>
 
-Three **islands** jump out: real-estate investment trusts (companies that own malls, offices and flats), oil and gas producers, and utilities. Each is made almost entirely of one industry (79% to 98% of its labelled stocks). And each comes back almost unchanged, about 80% identical, when we redraw the map from reshuffled trading days.
+Three **islands** jump out: real-estate investment trusts (companies that own malls, offices and flats), oil and gas producers, and utilities. Each is mostly one industry (79% to 98% of its labelled stocks). And each comes back almost unchanged, about 80% identical, when we redraw the map from reshuffled trading days.
 
 Banks, chip makers and homebuilders form their own groups too, but their borders move from one redraw to the next.
 
@@ -92,7 +92,7 @@ And then there is the **continent**. Three huge groups hold three stocks out of 
 
 Partly. We compared our groups with the official industry of each company, taken from the documents it filed with the US regulator, the SEC, in 2006 and 2007.
 
-The link is real: our map beats all 1,000 random reshufflings of the industry labels we tried. But it is weak overall. On a scale where 0 is chance and 1 is a perfect match, our map scores **0.03**. The three islands match their industries well, but they hold only 164 stocks. The continent, three stocks out of four, mixes industries and drowns them out.
+The link is real: our map beats all 1,000 random reshufflings of the industry labels we tried. But it is weak overall. On a scale where 0 is chance and 1 is a perfect match, our map scores **0.03**. The three islands match their industries well, but they hold only 164 stocks. The continent, three stocks out of four, mixes industries and drowns them out. Removing the tide does not improve the match: a map drawn with the tide left in scores about as weakly ([see Go further](go-further#match)).
 
 <details class="method">
 <summary>How do we score the match?</summary>
@@ -111,7 +111,7 @@ So did the packs tighten, or did the tide simply get stronger?
 
 <p class="caption">Average correlation between two stocks in each chapter, over all 3.1 million pairs. Click "Remove the tide" to see what is left once the market is taken out. Hover over a dot for the uncertainty.</p>
 
-With the tide, co-movement doubles during the crisis. Without it, the dots barely move: **+0.01**, a change too small to tell apart from zero. The crisis did not glue the boats together. It turned the tide into a tsunami.
+With the tide, co-movement doubles during the crisis. Without it, the dots barely move: **+0.01**, a change too small to tell apart from zero. The crisis hardly glued the boats together. It turned the tide into a tsunami.
 
 And the packs? **Beyond the tide**, stocks of the same pre-crisis group kept moving together more than with outsiders, just as before. The storm did not erase the map. It drowned it out.
 
@@ -177,7 +177,7 @@ Why? Not because Maya picked wilder stocks: one by one, her stocks were calmer t
 
 <ol class="takeaways">
   <li><strong>The hidden map is real, but faint.</strong> Beyond the market, stocks do form packs, and the clearest ones are real industries: real-estate trusts, oil and utilities. But three stocks out of four live in a blurry continent.</li>
-  <li><strong>A crisis is a tide, not a glue.</strong> Co-movement doubled in 2008, almost entirely because the whole market fell at once. Beyond the market, the links barely changed, and the map bent without breaking.</li>
+  <li><strong>A crisis is a tide, not a glue.</strong> Co-movement doubled in 2008, and almost all of the increase came from the market as a whole. Beyond the market, the links barely changed, and the map bent without breaking.</li>
   <li><strong>Spreading your money across the map would not have protected you.</strong> One stock per group gave a bumpier ride than picking at random, and the same losses at the bottom. Weighting the groups by size, or drawing the map with the tide in, did not beat random picks either.</li>
 </ol>
 

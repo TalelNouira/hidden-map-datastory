@@ -13,7 +13,7 @@ lede: A data story by the LesAdaptables team for the Applied Data Analysis cours
   <li>Talel Nouira<span>EPFL</span></li>
   <li>Youssef Masmoudi<span>EPFL</span></li>
   <li>Meriem Hammami<span>EPFL</span></li>
-  <li>Mohamed Jribi<span>EPFL</span></li>
+  <li>Mohamed Aziz Jribi<span>EPFL</span></li>
 </ul>
 
 ## Where to find everything

@@ -121,7 +121,7 @@ Removing the tide does not make the map more industry-like: the map drawn with t
 
 <figure class="single wide" id="lehman">
   <img src="{{ '/assets/img/figures/rq2b_rolling.png' | relative_url }}" width="2059" height="733" alt="Agreement of rolling 120-day maps with the first calm map" loading="lazy">
-  <figcaption><strong>No clear break at Lehman.</strong> A map drawn every 20 days on the previous 120 days stays, most of the time, within the noise band of two calm maps (blue band). During the crisis, consecutive maps agree more with each other (orange) than with the calm map (blue), suggesting reorganization without establishing a general structural break.</figcaption>
+  <figcaption><strong>No clear break at Lehman.</strong> A map drawn every 20 days on the previous 120 days stays, most of the time, within the noise band of two calm maps (blue band). During the crisis, consecutive maps agree more with each other (orange) than with the calm map (blue), suggesting reorganisation without establishing a general structural break.</figcaption>
 </figure>
 
 <figure class="single wide">
@@ -144,7 +144,7 @@ The portfolio test follows strict rules: groups learned on calm-year data only, 
   <figcaption><strong>Riskier in every chapter.</strong> The map portfolios are more volatile than random ones in all three test windows, and most of all during the crisis (+6.3 points). The gap stays between +6.1 and +6.8 points with four different random seeds.</figcaption>
 </figure>
 
-<p><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Annualized portfolio volatility equals square root of 252 times sample standard deviation of daily portfolio returns"><msubsup><mi>σ</mi><mi>p</mi><mtext>ann</mtext></msubsup><mo>=</mo><msqrt><mn>252</mn></msqrt><mo>·</mo><mi mathvariant="normal">Std</mi><mo>(</mo><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>)</mo></math>, where R<sub>p,t</sub> is the daily buy-and-hold simple return; Std uses sample standard deviation.</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Annualised portfolio volatility equals square root of 252 times sample standard deviation of daily portfolio returns"><msubsup><mi>σ</mi><mi>p</mi><mtext>ann</mtext></msubsup><mo>=</mo><msqrt><mn>252</mn></msqrt><mo>·</mo><mi mathvariant="normal">Std</mi><mo>(</mo><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>)</mo></math>, where R<sub>p,t</sub> is the daily buy-and-hold simple return; Std uses sample standard deviation.</p>
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq2c_maximum_drawdown.png' | relative_url }}" width="1974" height="937" alt="Distributions of maximum drawdown" loading="lazy">
@@ -158,7 +158,7 @@ The portfolio test follows strict rules: groups learned on calm-year data only, 
   <figcaption><strong>Less diversification.</strong> The diversification ratio measures how much risk is removed by combining the 12 stocks (higher is better). Random portfolios score higher in every chapter (1.80 against 1.51 in the crisis).</figcaption>
 </figure>
 
-<p><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Initial-weight diversification ratio equals sum over i of initial weight i times stock volatility i divided by square root of w zero transpose Sigma w zero"><msub><mi mathvariant="normal">DR</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mrow><mi>i</mi><mo>,</mo><mn>0</mn></mrow></msub><msub><mi>σ</mi><mi>i</mi></msub></mrow><msqrt><msubsup><mi mathvariant="bold">w</mi><mn>0</mn><mo>⊤</mo></msubsup><mi>Σ</mi><msub><mi mathvariant="bold">w</mi><mn>0</mn></msub></msqrt></mfrac></math>, where w<sub>i,0</sub> are initial weights, σ<sub>i</sub> individual-stock volatilities, and Σ the evaluation-window sample covariance matrix of daily simple returns. Higher DR means greater diversification by this measure. It is an ex-post diagnostic; its denominator is not the realized buy-and-hold portfolio volatility.</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Initial-weight diversification ratio equals sum over i of initial weight i times stock volatility i divided by square root of w zero transpose Sigma w zero"><msub><mi mathvariant="normal">DR</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mrow><mi>i</mi><mo>,</mo><mn>0</mn></mrow></msub><msub><mi>σ</mi><mi>i</mi></msub></mrow><msqrt><msubsup><mi mathvariant="bold">w</mi><mn>0</mn><mo>⊤</mo></msubsup><mi>Σ</mi><msub><mi mathvariant="bold">w</mi><mn>0</mn></msub></msqrt></mfrac></math>, where w<sub>i,0</sub> are initial weights, σ<sub>i</sub> individual-stock volatilities, and Σ the evaluation-window sample covariance matrix of daily simple returns. Higher DR means greater diversification by this measure. It is an ex-post diagnostic; its denominator is not the realised buy-and-hold portfolio volatility.</p>
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq2c_cluster_exposure.png' | relative_url }}" width="2059" height="835" alt="Capital per group and stock volatility per group" loading="lazy">
