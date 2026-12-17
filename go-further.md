@@ -73,7 +73,7 @@ Removing the tide does not make the map more industry-like: the map drawn with t
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq1_industry_scores.png' | relative_url }}" width="1889" height="765" alt="Agreement scores between clusters and industries against shuffled labels" loading="lazy">
-  <figcaption><strong>Real but weak.</strong> Every score beats all 1,000 shuffles of the industry labels. Maps drawn with the tide (raw returns) have a slightly higher Adjusted Rand Index (0.054 against 0.031), tide-free maps a slightly higher normalised mutual information (0.180 against 0.165): removing the market brings no clear gain. Of 1,111 signal-selected stocks, 1,096 enter FF12 scoring; their ARI triples.</figcaption>
+  <figcaption><strong>Real but weak.</strong> Every score beats all 1,000 shuffles of the industry labels. Maps drawn with the tide (raw returns) have a slightly higher Adjusted Rand Index (0.054 against 0.031), tide-free maps a slightly higher normalised mutual information (0.180 against 0.165): removing the market brings no clear gain. The match is three times stronger on the 1,111 stocks (44%) whose moves share much more with other stocks than shuffled data would: ARI 0.103 against 0.031, on the 1,096 of them with an industry label.</figcaption>
 </figure>
 
 <figure class="single wide">
@@ -114,7 +114,7 @@ Removing the tide does not make the map more industry-like: the map drawn with t
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq2b_industry_by_phase.png' | relative_url }}" width="1379" height="665" alt="Agreement of each phase's map with industries" loading="lazy">
-  <figcaption><strong>More industry-like in the crisis.</strong> The map of each chapter, scored against the 12 industries. The crisis map has the highest agreement (0.049 against 0.031 in the calm year; 0.036 against 0.020 at equal sample length): sector-wide shocks make stocks of the same industry fall together.</figcaption>
+  <figcaption><strong>More industry-like in the crisis.</strong> The map of each chapter, scored against the 12 industries. The crisis map has the highest agreement (0.049 against 0.031 in the calm year; 0.036 against 0.020 at equal sample length, with 60-day samples): sector-wide shocks make stocks of the same industry fall together.</figcaption>
 </figure>
 
 <figure class="single">

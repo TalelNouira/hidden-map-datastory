@@ -9,7 +9,7 @@ lede: Stocks move in packs. We drew the hidden map of those packs before the 200
 ---
 
 <div class="stat-row">
-  <div class="stat"><span class="stat__value">2,510</span><span class="stat__label">US stocks, followed every trading day from July 2006 to December 2009</span></div>
+  <div class="stat"><span class="stat__value">2,510</span><span class="stat__label">US stocks, studied from July 2006 to December 2009</span></div>
   <div class="stat"><span class="stat__value">3.1 million</span><span class="stat__label">pairs of stocks compared, to find which ones move together</span></div>
   <div class="stat"><span class="stat__value">1,000</span><span class="stat__label">pairs of portfolios replayed through the crash, to test whether the map protects you</span></div>
 </div>
@@ -67,7 +67,7 @@ With the tide, almost everything is linked: even a bank and a utility move toget
 ## Can we draw the hidden map?
 {: #map data-toc="Drawing the map"}
 
-We did this for **2,510 US stocks** that traded every single day from July 2006 to December 2010, so that the same companies appear in every chapter. For each of the 3.1 million pairs of stocks, we measured how closely their tide-free moves followed each other during the calm year.
+We did this for **2,510 US stocks** that had a price on every trading day from July 2006 to December 2010, so that the same companies appear in every chapter. For each of the 3.1 million pairs of stocks, we measured how closely their tide-free moves followed each other during the calm year.
 
 An algorithm then grouped the stocks that move alike: it builds a family tree of stocks, merging the closest ones first, and we cut that tree into **12 groups**.
 
