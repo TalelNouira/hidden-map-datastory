@@ -32,9 +32,9 @@ We also checked the price data itself ([results notebook](https://github.com/epf
 - **Thinly traded stocks.** 263 stocks spent at least one calm-year day in ten without their price moving at all. 222 of them sit in the quiet crowd, the biggest group of the map: a stock that barely moves is linked to nothing, so the map lumps these stocks together. Without them, the answers stay the same, except one test (below).
 - **Huge one-day moves.** 71 times during the four chapters, a price was multiplied or divided by more than 2.7 in a single day. 43 of these moves are confirmed by the company's own annual report, and none is shown to be an error. Treating the unconfirmed ones as errors changes no answer.
 - **The same company.** Of the 2,433 stocks whose company we identified, 2,432 keep the same company, or its successor (a new holding company, a merger, a move abroad), through the crisis. Only one stops filing with the SEC, in October 2009.
-- **Correct returns.** The dates line up with the market, and dividends and spin-offs are taken out correctly. 85 daily returns carry a faulty dividend adjustment; correcting them changes no answer.
+- **Return checks.** Dates match the market; dividends and spin-offs are included. Price-based diagnostics flagged 85 daily returns with suspected faulty dividend adjustments, without independent confirmation; adjusting them leaves tested findings unchanged.
 
-Over 132 reruns, every answer of the story holds, with one exception: the test of a structural break in the crisis (p = 0.15 with all stocks) falls below 0.05 in 27 reruns, including 0.015 without the thinly traded stocks. 21 of these 27 are placebo reruns, which only remove other stocks or change random days: the test reacts to almost any small change of the sample. We keep the declared result, and read the gap between calm and crisis maps, between +0.031 and +0.033 in every rerun where we recompute it, as the stable measure of change.
+Across 132 reruns, residual-cluster ARI (agreement with industries) stays above shuffled-label baselines for FF12/FF48; the tested directional findings of RQ2a (co-movement) and RQ2c (portfolio risk) hold. The full RQ1 raw-versus-residual comparison and NMI (another agreement score) were not recomputed in every variant. RQ2b permutation significance depends on sample composition: p = 0.15 with all stocks falls below 0.05 in 27 reruns (0.015 without thinly traded stocks); 21 of these 27 are placebo reruns removing other stocks or changing random days. We keep the declared result; the calm–crisis gap stays between +0.031 and +0.033 wherever recomputed.
 
 ## How big was the storm?
 {: #storm-size data-toc="The storm in numbers"}
@@ -184,7 +184,7 @@ One by one, Maya's stocks were even calmer than Leo's during the crisis (median 
 ## What are the limits?
 {: #limits data-toc="Limits"}
 
-- **Survivors only.** All 2,510 companies were still listed at the end of 2010. Firms that failed during the crisis are missing, so crisis correlations and losses are probably understated.
+- **Survivors only.** All 2,510 companies were still listed at the end of 2010. Firms that failed during the crisis are missing, potentially biasing our estimates of correlations and portfolio losses; the direction of this bias is not quantified.
 - **One crisis, one history.** Our intervals and our 1,000 portfolios describe uncertainty within 2006–2009. They do not tell how the next crisis will behave.
 - **Only the market is removed.** Other shared forces, such as interest rates, company size or commodity prices, stay in the tide-free returns and shape the map.
 - **Noisy maps.** A few hundred days for 2,510 stocks give a blurry map; the short early-stress and aftermath chapters only allow weak comparisons.
