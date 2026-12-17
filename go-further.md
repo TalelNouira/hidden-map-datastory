@@ -24,6 +24,18 @@ Industries come from each company's filings with the SEC in 2006–07, converted
   <figcaption><strong>Industry labels.</strong> 96.7% of the stocks have a dated industry label. A stricter subset, whose identity is confirmed by the prices reported in their annual reports, is used as a robustness check.</figcaption>
 </figure>
 
+### How reliable are the prices?
+{: #quality}
+
+We also checked the price data itself ([results notebook](https://github.com/epfl-ada/ada2026-ada-2026-project-group-87/blob/main/results.ipynb), Section 9). Each check reruns the key numbers of the story, and compares the change with the same change made to other stocks or random days.
+
+- **Thinly traded stocks.** 263 stocks spent at least one calm-year day in ten without their price moving at all. 222 of them sit in the quiet crowd, the biggest group of the map: a stock that barely moves is linked to nothing, so the map lumps these stocks together. Without them, the answers stay the same, except one test (below).
+- **Huge one-day moves.** 71 times during the four chapters, a price was multiplied or divided by more than 2.7 in a single day. 43 of these moves are confirmed by the company's own annual report, and none is shown to be an error. Treating the unconfirmed ones as errors changes no answer.
+- **The same company.** Of the 2,433 stocks whose company we identified, 2,432 keep the same company, or its successor (a new holding company, a merger, a move abroad), through the crisis. Only one stops filing with the SEC, in October 2009.
+- **Correct returns.** The dates line up with the market, and dividends and spin-offs are taken out correctly. 85 daily returns carry a faulty dividend adjustment; correcting them changes no answer.
+
+Over 132 reruns, every answer of the story holds, with one exception: the test of a structural break in the crisis (p = 0.15 with all stocks) falls below 0.05 in 27 reruns, including 0.015 without the thinly traded stocks. 21 of these 27 are placebo reruns, which only remove other stocks or change random days: the test reacts to almost any small change of the sample. We keep the declared result, and read the gap between calm and crisis maps, between +0.031 and +0.033 in every rerun where we recompute it, as the stable measure of change.
+
 ## How big was the storm?
 {: #storm-size data-toc="The storm in numbers"}
 
@@ -58,12 +70,12 @@ We never chose the number of groups by looking at the industries. Instead, we ch
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq1_choice_of_k.png' | relative_url }}" width="2229" height="597" alt="Balance, separation and stability for 2 to 48 groups" loading="lazy">
-  <figcaption><strong>No perfect number.</strong> Separation is weak at every number of groups, and stability falls as the number grows (an agreement of 0.77 with 2 groups, 0.19 with 12, 0.10 with 48). We keep 12 as a readable reference, not as an optimum, and check 8, 16, 24 and 48.</figcaption>
+  <figcaption><strong>No perfect number.</strong> Separation is weak at every number of groups, and stability falls as the number grows (an agreement of 0.77 with 2 groups, 0.19 with 12, 0.10 with 48). We keep 12 as a readable reference, not as an optimum, and repeat our tests with 8, 16, 24 and 48 groups.</figcaption>
 </figure>
 
 <figure class="single wide">
   <img src="{{ '/assets/img/figures/rq1_cluster_resolutions.png' | relative_url }}" width="2569" height="2399" alt="The same map cut into 8, 12, 24 and 48 groups" loading="lazy">
-  <figcaption><strong>The same map at four resolutions.</strong> More groups split the map more finely. Colours and numbers are not the same groups from one panel to the next.</figcaption>
+  <figcaption><strong>The same map at four resolutions.</strong> Our reference of 12 groups, next to 8, 24 and 48 groups. More groups split the map more finely. Colours and numbers are not the same groups from one panel to the next.</figcaption>
 </figure>
 
 ## How well does the map match industries?
@@ -104,7 +116,7 @@ Removing the tide does not make the map more industry-like: the map drawn with t
 
 <figure class="single">
   <img src="{{ '/assets/img/figures/rq2b_split_half.png' | relative_url }}" width="1379" height="903" alt="Agreement between maps of the same phase and of different phases" loading="lazy">
-  <figcaption><strong>A possible modest change.</strong> Two crisis maps agree at 0.135, two calm maps at 0.117, and a calm map with a crisis map at 0.094 (120-day samples, 200 draws). The gap, +0.031, is positive in 99% of the draws. The block-permutation test does not establish a general structural break at K=12 (p = 0.15).</figcaption>
+  <figcaption><strong>A possible modest change.</strong> Two crisis maps agree at 0.135, two calm maps at 0.117, and a calm map with a crisis map at 0.094 (120-day samples, 200 draws). The gap, +0.031, is positive in 99% of the draws. The block-permutation test does not establish a general structural break at K=12 (p = 0.15), and this p-value is fragile (<a href="#quality">see the data checks</a>).</figcaption>
 </figure>
 
 <figure class="single wide" id="lehman">
@@ -172,7 +184,7 @@ One by one, Maya's stocks were even calmer than Leo's during the crisis (median 
 ## What are the limits?
 {: #limits data-toc="Limits"}
 
-- **Survivors only.** All 2,510 companies were still trading at the end of 2010. Firms that failed during the crisis are missing, so crisis correlations and losses are probably understated.
+- **Survivors only.** All 2,510 companies were still listed at the end of 2010. Firms that failed during the crisis are missing, so crisis correlations and losses are probably understated.
 - **One crisis, one history.** Our intervals and our 1,000 portfolios describe uncertainty within 2006–2009. They do not tell how the next crisis will behave.
 - **Only the market is removed.** Other shared forces, such as interest rates, company size or commodity prices, stay in the tide-free returns and shape the map.
 - **Noisy maps.** A few hundred days for 2,510 stocks give a blurry map; the short early-stress and aftermath chapters only allow weak comparisons.

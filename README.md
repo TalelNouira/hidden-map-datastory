@@ -67,7 +67,7 @@ With the tide, almost everything is linked: even a bank and a utility move toget
 ## Can we draw the hidden map?
 {: #map data-toc="Drawing the map"}
 
-We did this for **2,510 US stocks** that had a price on every trading day from July 2006 to December 2010, so that the same companies appear in every chapter. For each of the 3.1 million pairs of stocks, we measured how closely their tide-free moves followed each other during the calm year.
+We did this for **2,510 US stocks**. To follow the same companies in every chapter, we kept only those with a price on every trading day from July 2006 to December 2010, one year beyond the end of our story. For each of the 3.1 million pairs of stocks, we measured how closely their tide-free moves followed each other during the calm year.
 
 An algorithm then grouped the stocks that move alike: it builds a family tree of stocks, merging the closest ones first, and we cut that tree into **12 groups**.
 
@@ -81,7 +81,7 @@ Three **islands** jump out: real-estate investment trusts (companies that own ma
 
 Banks, chip makers and homebuilders form their own groups too, but their borders move from one redraw to the next.
 
-And then there is the **continent**. Three huge groups hold three stocks out of four, and in each of them no single industry makes up more than one stock in six. Many of these companies barely follow anything: not the market, and not each other.
+And then there is the **continent**. Three huge groups hold three stocks out of four, and in each of them no single industry makes up more than one stock in six. Many of these companies barely follow anything: not the market, and not each other. Part of the reason is thin trading: in the biggest group, the quiet crowd, 222 of the 913 stocks spent at least one calm-year day in ten without their price moving at all. A stock that barely moves is linked to nothing, so the map lumps such stocks together.
 
 {% include charts/islands.html %}
 
@@ -141,6 +141,7 @@ Overall, a crisis map differs from a calm map only slightly more than two calm m
 <summary>How do we separate real change from noise?</summary>
 <p>A map drawn from a few hundred days of 2,510 stocks is noisy: two maps of the same calm year, drawn from different days, only partly agree. So we compare like with like. In the calm year and in the crisis, we drew pairs of maps from separate 120-day samples, 200 times.</p>
 <p>Two crisis maps agree at 0.135, two calm maps at 0.117, and calm–crisis maps at 0.094. The descriptive gap, +0.031, is positive in 99% of the draws, but block-permutation p = 0.15 does not establish a general structural break.</p>
+<p>That p-value is fragile. When we rerun the analysis on slightly changed data (without the thinly traded stocks, with doubtful prices corrected, or simply with random stocks removed), it falls below 0.05 in 27 of 132 reruns. The gap itself stays between +0.031 and +0.033 in every rerun where we recompute it, so it is the number we trust.</p>
 </details>
 
 ## Would the map have saved your savings?
@@ -186,4 +187,4 @@ Why? Not because Maya picked wilder stocks: one by one, her stocks were calmer t
   <p><strong>Leo, the random picker, had the calmer ride</strong> in 83% of our 1,000 replays. Both lost about 57% at the worst point of the crisis.</p>
 </div>
 
-**What could change the picture?** Our 2,510 companies were all still trading at the end of 2010: firms that went bankrupt during the crisis are missing, so the real crisis was even harsher than what we measure. And this is a single crisis; the next one may behave differently. The [Go further](go-further) page shows the checks and the figures behind every claim, and the full analysis lives in our [project repository](https://github.com/epfl-ada/ada2026-ada-2026-project-group-87).
+**What could change the picture?** Our 2,510 companies were all still listed at the end of 2010: firms that went bankrupt during the crisis are missing, so the real crisis was even harsher than what we measure. We also checked the prices themselves ([see how](go-further#quality)): thinly traded stocks, extreme one-day moves and faulty dividend adjustments do not change our answers; only the significance test of the map's change is fragile. And this is a single crisis; the next one may behave differently. The [Go further](go-further) page shows the checks and the figures behind every claim, and the full analysis lives in our [project repository](https://github.com/epfl-ada/ada2026-ada-2026-project-group-87).
