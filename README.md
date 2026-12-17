@@ -67,7 +67,7 @@ With the tide, almost everything is linked: even a bank and a utility move toget
 ## Can we draw the hidden map?
 {: #map data-toc="Drawing the map"}
 
-We did this for **2,510 US stocks** that traded every single day from 2006 to 2010. For each of the 3.1 million pairs of stocks, we measured how closely their tide-free moves followed each other during the calm year.
+We did this for **2,510 US stocks** that traded every single day from July 2006 to December 2010, so that the same companies appear in every chapter. For each of the 3.1 million pairs of stocks, we measured how closely their tide-free moves followed each other during the calm year.
 
 An algorithm then grouped the stocks that move alike: it builds a family tree of stocks, merging the closest ones first, and we cut that tree into **12 groups**.
 
@@ -92,9 +92,7 @@ And then there is the **continent**. Three huge groups hold three stocks out of 
 
 Partly. We compared our groups with the official industry of each company, taken from the documents it filed with the US regulator, the SEC, in 2006 and 2007.
 
-The link is real: our map beats all 1,000 random reshufflings of the industry labels we tried. But it is weak overall. On a scale where 0 is chance and 1 is a perfect match, our map scores **0.03**: the continent drowns out the islands.
-
-One surprise: removing the tide does not make the map more industry-like. A map drawn with the tide still in matches industries slightly better (0.05). So the tide is not what hides the industries. We remove it because our real question is about what happens **beyond the market** when the storm comes.
+The link is real: our map beats all 1,000 random reshufflings of the industry labels we tried. But it is weak overall. On a scale where 0 is chance and 1 is a perfect match, our map scores **0.03**. The three islands match their industries well, but they hold only 164 stocks. The continent, three stocks out of four, mixes industries and drowns them out.
 
 <details class="method">
 <summary>How do we score the match?</summary>
@@ -137,7 +135,7 @@ Maybe the groups survived on average but their members got reshuffled. To find o
 
 The continent reshuffled, but it was already unstable in calm times.
 
-Overall, a crisis map differs from a calm map only slightly more than two calm maps drawn from different days. No sudden break is evident at Lehman. If anything, the crisis map matches industries **better** than the calm one (0.049 against 0.031): when a shock hits a whole sector, banks, housing or commodities, its stocks fall as one.
+Overall, a crisis map differs from a calm map only slightly more than two calm maps drawn from different days. No sudden break is evident at Lehman ([see the map redrawn every 20 days](go-further#lehman)). If anything, the crisis map matches industries **better** than the calm one (0.049 against 0.031): when a shock hits a whole sector, banks, housing or commodities, its stocks fall as one.
 
 <details class="method">
 <summary>How do we separate real change from noise?</summary>
@@ -188,4 +186,4 @@ Why? Not because Maya picked wilder stocks: one by one, her stocks were calmer t
   <p><strong>Leo, the random picker, had the calmer ride</strong> in 83% of our 1,000 replays. Both lost about 57% at the worst point of the crisis.</p>
 </div>
 
-**What could change the picture?** Our 2,510 companies all survived until 2010: firms that went bankrupt during the crisis are missing, so the real crisis was even harsher than what we measure. And this is a single crisis; the next one may behave differently. The [Go further](go-further) page shows the checks and the figures behind every claim, and the full analysis lives in our [project repository](https://github.com/epfl-ada/ada2026-ada-2026-project-group-87).
+**What could change the picture?** Our 2,510 companies were all still trading at the end of 2010: firms that went bankrupt during the crisis are missing, so the real crisis was even harsher than what we measure. And this is a single crisis; the next one may behave differently. The [Go further](go-further) page shows the checks and the figures behind every claim, and the full analysis lives in our [project repository](https://github.com/epfl-ada/ada2026-ada-2026-project-group-87).
